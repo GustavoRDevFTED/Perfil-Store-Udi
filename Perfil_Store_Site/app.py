@@ -37,7 +37,12 @@ CATEGORIES = {
             "Camiseta Marrom Ralph Lauren",
             "Camiseta Básica Cinza Grafite",
             "Camiseta Básica Branca",
-            "Camiseta Branca Tommy Hilfiger"
+            "Camiseta Branca Tommy Hilfiger",
+            "Camiseta Branca TXC Estampa Verde",
+            "Camiseta Branca TXC Estampa Preta",
+            "Camiseta Branca Estampada Tommy Hilfiger",
+            "Camiseta Off-White Ralph Lauren",
+            
         ]
     },
     "camisas": {
@@ -852,7 +857,7 @@ def create_products(category_data, category_slug):
         # CAMISA POLO LACOSTE PRETA
         # =====================================
 
-        if category_slug == "camisas" and index == 19:
+        if category_slug == "camisetas" and index == 19:
 
             price = 100.00
 
@@ -1028,6 +1033,158 @@ def create_products(category_data, category_slug):
                 "price": price,
                 "price_label": format_price(price),
                 "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISETA TXC BRANCA ESTAMPA VERDE
+        # =====================================
+
+        if category_slug == "camisetas" and index == 24:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-branca-txc-p-frente.png",
+                    "alt": "Camiseta TXC Branca Estampada Verde - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-branca-txc-p-costas.png",
+                    "alt": "Camiseta TXC Branca Estampada Verde - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camiseta-branca-txc-verde-p",
+                "name": "Camiseta TXC Branca Estampada Verde",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISETA TXC BRANCA LOGO PRETO
+        # =====================================
+
+        if category_slug == "camisetas" and index == 25:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-branca-preto-txc-p-frente.png",
+                    "alt": "Camiseta TXC Branca Logo Preto - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-branca-preto-txc-p-costas.png",
+                    "alt": "Camiseta TXC Branca Logo Preto - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camiseta-branca-txc-preto-p",
+                "name": "Camiseta TXC Branca Logo Preto",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISETA TOMMY HILFIGER BRANCA ESTAMPADA
+        # =====================================
+
+        if category_slug == "camisetas" and index == 26:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-branca-estampada-tommy-p-frente.png",
+                    "alt": "Camiseta Tommy Hilfiger Branca Estampada - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-branca-estamapada-tommy-p-costas.png",
+                    "alt": "Camiseta Tommy Hilfiger Branca Estampada - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camiseta-branca-tommy-stripes-p",
+                "name": "Camiseta Tommy Hilfiger Branca Stripes",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISETA RALPH LAUREN OFF WHITE
+        # =====================================
+
+        if category_slug == "camisetas" and index == 27:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-bege-ralph-lauren-p-frente.png",
+                    "alt": "Camiseta Ralph Lauren Off White - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-bege-ralph-lauren-p-costas.png",
+                    "alt": "Camiseta Ralph Lauren Off White - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camiseta-off-white-ralph-lauren-p",
+                "name": "Camiseta Ralph Lauren Off White",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Off White",
                 "sizes": category_data["sizes"],
                 "discount": 0,
                 "is_new": True,
