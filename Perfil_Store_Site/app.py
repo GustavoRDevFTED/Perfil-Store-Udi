@@ -41,8 +41,6 @@ CATEGORIES = {
             "Camiseta Branca TXC Estampa Verde",
             "Camiseta Branca TXC Estampa Preta",
             "Camiseta Branca Estampada Tommy Hilfiger",
-            "Camiseta Off-White Ralph Lauren",
-            
         ]
     },
     "camisas": {
