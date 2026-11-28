@@ -28,7 +28,16 @@ CATEGORIES = {
             "Camiseta Vermelha Boss",
             "Camiseta Vermelha Ralph Lauren",
             "Camiseta Cinza Armani",
-            "Camiseta Bege Colcci"
+            "Camiseta Bege Colcci",
+            "Camiseta Branca Polo",
+            "Camiseta Azul Claro Aramis",
+            "Camiseta Azul Royal Boss",
+            "Camiseta Preta Lacoste",
+            "Camiseta Grafite Ralph Lauren",
+            "Camiseta Marrom Ralph Lauren",
+            "Camiseta Básica Cinza Grafite",
+            "Camiseta Básica Branca",
+            "Camiseta Branca Tommy Hilfiger"
         ]
     },
     "camisas": {
@@ -723,6 +732,310 @@ def create_products(category_data, category_slug):
                 "images": images
             })
         
+            continue
+        
+        # =====================================
+        # CAMISA POLO BRANCA
+        # =====================================
+
+        if category_slug == "camisetas" and index == 16:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-branca-polo-p-frente.png",
+                    "alt": "Camisa Polo Branca - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-branca-polo-p-costas.png",
+                    "alt": "Camisa Polo Branca - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camisa-polo-branca-p",
+                "name": "Camisa Polo Branca",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISA POLO ARAMIS AZUL CLARO
+        # =====================================
+
+        if category_slug == "camisetas" and index == 17:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-azul-claro-aramis-p-frente.png",
+                    "alt": "Camisa Polo Aramis Azul Claro - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-azul-claro-aramis-p-costas.png",
+                    "alt": "Camisa Polo Aramis Azul Claro - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camisa-polo-azul-claro-aramis-p",
+                "name": "Camisa Polo Aramis Azul Claro",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Azul Claro",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISA POLO BOSS AZUL ROYAL
+        # =====================================
+
+        if category_slug == "camisetas" and index == 18:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-azul-anil-boss-p-frente.png",
+                    "alt": "Camisa Polo Boss Azul Royal - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-azul-anil-boss-p-costas.png",
+                    "alt": "Camisa Polo Boss Azul Royal - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camisa-polo-azul-royal-boss-p",
+                "name": "Camisa Polo Boss Azul Royal",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Azul Royal",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISA POLO LACOSTE PRETA
+        # =====================================
+
+        if category_slug == "camisas" and index == 19:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-preta-lacoste-p-frente.png",
+                    "alt": "Camisa Polo Lacoste Preta - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-preta-lacoste-p-costas.png",
+                    "alt": "Camisa Polo Lacoste Preta - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camisa-polo-preta-lacoste-p",
+                "name": "Camisa Polo Lacoste Preta",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISA POLO RALPH LAUREN CINZA GRAFITE
+        # =====================================
+
+        if category_slug == "camisetas" and index == 20:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-preta-polo-p-frente.png",
+                    "alt": "Camisa Polo Ralph Lauren Cinza Grafite - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-preta-polo-p-costas.png",
+                    "alt": "Camisa Polo Ralph Lauren Cinza Grafite - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camisa-polo-cinza-grafite-ralph-lauren-p",
+                "name": "Camisa Polo Ralph Lauren Cinza Grafite",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Cinza",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISA POLO LISA CINZA GRAFITE
+        # =====================================
+
+        if category_slug == "camisetas" and index == 21:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-cinza-padrao-p-frente.png",
+                    "alt": "Camisa Polo Lisa Cinza Grafite - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-cinza-padrao-p-costas.png",
+                    "alt": "Camisa Polo Lisa Cinza Grafite - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camisa-polo-lisa-cinza-grafite-p",
+                "name": "Camisa Polo Lisa Cinza Grafite",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Cinza",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        # =====================================
+        # CAMISETA BÁSICA BRANCA
+        # =====================================
+
+        if category_slug == "camisetas" and index == 22:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-branca-padrao-p-frente.png",
+                    "alt": "Camiseta Básica Branca - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-branca-padrao-p-costas.png",
+                    "alt": "Camiseta Básica Branca - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camiseta-basica-branca-p",
+                "name": "Camiseta Básica Branca",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+                # =====================================
+        # CAMISETA TOMMY HILFIGER BRANCA LISTRADA
+        # =====================================
+
+        if category_slug == "camisetas" and index == 23:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-branca-tommy-p-frente.png",
+                    "alt": "Camiseta Tommy Hilfiger Branca Listrada - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-branca-tommy-p-costas.png",
+                    "alt": "Camiseta Tommy Hilfiger Branca Listrada - Costas",
+                    "label": "Costas"
+                },
+            ]
+
+            products.append({
+                "slug": "camiseta-branca-listrada-tommy-hilfiger-p",
+                "name": "Camiseta Tommy Hilfiger Branca Listrada",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
             continue
         
         # =====================================
