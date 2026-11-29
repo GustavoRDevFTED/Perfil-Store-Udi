@@ -1661,6 +1661,120 @@ h2 em {
 
 }
 
+/* =====================================
+   IDENTIDADE VISUAL - PERFIL STORE
+===================================== */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+}
+
+.brand-logo-image {
+    display: block;
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+/* =====================================
+   LOGO DO RODAPÉ
+===================================== */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.footer-logo-image {
+    display: block;
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =====================================
+   BARRA SUPERIOR
+===================================== */
+
+.announcement-bar {
+    background-color: #171717;
+    color: #ffffff;
+}
+
+.announcement-bar p {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.announcement-bar span {
+    margin: 0 10px;
+    color: #b5b5b5;
+}
+
+/* =====================================
+   RESPONSIVIDADE - TABLET
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .brand-logo-image {
+        width: 120px;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVIDADE - CELULAR
+===================================== */
+
+@media (max-width: 768px) {
+
+    .brand-logo-image {
+        width: 105px;
+    }
+
+    .footer-logo-image {
+        width: 150px;
+    }
+
+    .announcement-bar p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .announcement-bar span {
+        margin: 0 5px;
+    }
+
+}
+
+/* =====================================
+   CELULARES MENORES
+===================================== */
+
+@media (max-width: 380px) {
+
+    .brand-logo-image {
+        width: 90px;
+    }
+
+    .announcement-bar p {
+        font-size: 8px;
+    }
+
+}
+
 /* =========================================================
    TABLETS
    ========================================================= */

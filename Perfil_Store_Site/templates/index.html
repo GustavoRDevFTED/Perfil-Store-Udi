@@ -1,7 +1,6 @@
-
 {% extends "base.html" %}
 
-{% block title %}ATELIER — Vista sua essência{% endblock %}
+{% block title %}Perfil Store — Estilo para todas as ocasiões{% endblock %}
 
 {% block content %}
 
@@ -10,49 +9,27 @@
 
     <div class="hero-copy">
 
-        <p class="eyebrow">A NOVA FORMA DE VESTIR</p>
-
         <h1 id="heroTitle">
-            Menos excesso.<br>
-            <em>Mais essência.</em>
+            Perfil Store<span class="hero-brand-dot">.</span>
+            <br>
+            <em>Estilo para todas as ocasiões.</em>
         </h1>
-
-        <p class="hero-description">
-            Peças que traduzem personalidade. Uma curadoria contemporânea
-            para acompanhar você em todos os momentos.
-        </p>
-
-        <a class="button button-dark" href="#colecao">
-            EXPLORAR COLEÇÃO
-            <span aria-hidden="true">↗</span>
-        </a>
-
-        <div class="hero-index">
-            <span>01</span>
-            <span class="index-line"></span>
-            <span>03</span>
-        </div>
 
     </div>
 
     <div class="hero-visual">
 
-        <div class="hero-image-placeholder">
-            <span class="placeholder-mark">A.</span>
-            <span class="placeholder-caption">IMAGEM DA CAMPANHA</span>
-            <span class="placeholder-hint">
-                Sua fotografia principal entrará aqui
-            </span>
+        <div class="hero-brand-image">
+
+            <img
+                src="{{ url_for('static', filename='images/logo-perfil-store-metalico.png') }}"
+                alt="Perfil Store - Estilo para todas as ocasiões"
+                class="hero-logo-image"
+                fetchpriority="high"
+            >
+
         </div>
 
-        <div class="hero-side-note">
-            ESTILO ATEMPORAL · EDIÇÃO 001
-        </div>
-
-    </div>
-
-    <div class="hero-bottom-note">
-        DESIGN COM INTENÇÃO. FEITO PARA DURAR.
     </div>
 
 </section>
@@ -62,12 +39,10 @@
 <section class="intro-strip" id="sobre">
 
     <p>
-        UMA CURADORIA DE <strong>FORMAS, TEXTURAS</strong>
+        MODA MASCULINA, <strong>PERSONALIDADE E ESTILO.</strong>
         <br class="desktop-break">
-        E DETALHES QUE FALAM POR SI.
+        PARA TODOS OS MOMENTOS DA SUA VIDA.
     </p>
-
-    <span>01 — 03</span>
 
 </section>
 
@@ -79,7 +54,10 @@
 
         <div>
             <p class="eyebrow">EXPLORE POR CATEGORIA</p>
-            <h2>Encontre seu <em>estilo.</em></h2>
+
+            <h2>
+                Encontre seu <em>estilo.</em>
+            </h2>
         </div>
 
         <span class="category-section-note">
@@ -122,8 +100,15 @@
     <div class="section-heading">
 
         <div>
-            <p class="eyebrow">ESCOLHAS DA TEMPORADA</p>
-            <h2>Feito para <em>ser seu.</em></h2>
+
+            <p class="eyebrow">
+                SELEÇÃO PERFIL STORE
+            </p>
+
+            <h2>
+                Nossa <em>coleção.</em>
+            </h2>
+
         </div>
 
         <a class="text-link" href="#categorias">
@@ -154,17 +139,34 @@
 
                 {% endif %}
 
+
+                {% if product.image %}
+
+                <img
+                    src="{{ url_for('static', filename=product.image) }}"
+                    alt="{{ product.name }}"
+                    class="collection-product-image"
+                    loading="lazy"
+                >
+
+                {% else %}
+
                 <div class="product-placeholder">
 
-                    <span class="placeholder-mark">A.</span>
+                    <span class="placeholder-mark">
+                        PS.
+                    </span>
 
                     <small>
-                        FOTO DO PRODUTO {{ "%02d"|format(loop.index) }}
+                        FOTO DO PRODUTO EM BREVE
                     </small>
 
                 </div>
 
+                {% endif %}
+
             </a>
+
 
             <button
                 class="quick-add"
@@ -175,15 +177,21 @@
                 +
             </button>
 
+
             <div class="product-info">
 
                 <div>
+
                     <h3>{{ product.name }}</h3>
+
                     <p>{{ product.category }}</p>
+
                 </div>
 
                 <span class="product-price">
-                    {{ product.price }}
+
+                    {{ product.price_label or product.price }}
+
                 </span>
 
             </div>
@@ -200,41 +208,46 @@
 
     </div>
 
-    <p class="catalog-note">
-        Produtos e valores ilustrativos — aguardando as fotos e informações da coleção.
-    </p>
-
 </section>
 
 
 <!-- EDITORIAL -->
 <section class="editorial" id="novidades">
 
-    <div class="editorial-image">
+    <div class="editorial-image editorial-brand-image">
 
-        <span class="placeholder-mark">A.</span>
-
-        <small>IMAGEM EDITORIAL / CAMPANHA</small>
+        <img
+            src="{{ url_for('static', filename='images/logo-perfil-store.png') }}"
+            alt="Perfil Store"
+            class="editorial-logo-image"
+            loading="lazy"
+        >
 
     </div>
 
     <div class="editorial-copy">
 
-        <p class="eyebrow">A BELEZA DO ESSENCIAL</p>
+        <p class="eyebrow">
+            CONHEÇA A PERFIL STORE
+        </p>
 
         <h2>
             Seu estilo.<br>
-            <em>Suas regras.</em>
+            <em>Sua identidade.</em>
         </h2>
 
         <p>
-            Acreditamos em escolhas conscientes, design cuidadoso
-            e peças que permanecem relevantes além das tendências.
+            A Perfil Store reúne moda masculina, acessórios e
+            perfumaria para quem valoriza personalidade,
+            elegância e versatilidade em todas as ocasiões.
         </p>
 
         <a class="text-link" href="#colecao">
-            DESCUBRA A MARCA
+
+            CONHEÇA NOSSA COLEÇÃO
+
             <span>↗</span>
+
         </a>
 
     </div>
@@ -245,14 +258,17 @@
 <!-- NEWSLETTER -->
 <section class="newsletter section-wrap">
 
-    <p class="eyebrow">FIQUE POR DENTRO</p>
+    <p class="eyebrow">
+        FIQUE POR DENTRO
+    </p>
 
     <h2>
-        Novidades, sem <em>excesso.</em>
+        Novidades da <em>Perfil Store.</em>
     </h2>
 
     <p>
-        Receba lançamentos e conteúdos selecionados diretamente no seu e-mail.
+        Receba informações sobre novos produtos,
+        lançamentos e novidades diretamente no seu e-mail.
     </p>
 
     <form class="newsletter-form" id="newsletterForm">
@@ -269,14 +285,20 @@
         >
 
         <button type="submit" aria-label="Cadastrar e-mail">
+
             CADASTRAR
+
             <span>↗</span>
+
         </button>
 
     </form>
 
     <small id="newsletterMessage" role="status">
-        Ao se cadastrar, você concorda em receber novidades da marca.
+
+        Ao se cadastrar, você concorda em receber
+        novidades da Perfil Store.
+
     </small>
 
 </section>
