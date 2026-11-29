@@ -2,6 +2,8 @@
    PERFIL STORE — JAVASCRIPT PRINCIPAL
 ================================================== */
 
+"use strict";
+
 
 /* ==================================================
    01. ELEMENTOS DO CABEÇALHO
@@ -21,6 +23,8 @@ const megaMenu = document.querySelector("#megaMenu");
 const searchToggle = document.querySelector("#searchToggle");
 const searchPanel = document.querySelector("#searchPanel");
 const searchInput = document.querySelector("#searchInput");
+
+const cartLink = document.querySelector("#cartLink");
 
 const desktopMedia = window.matchMedia(
     "(min-width: 769px) and (hover: hover) and (pointer: fine)"
@@ -169,9 +173,6 @@ function closeAllMegaMenus() {
    04. MEGA MENU — COLEÇÃO
 ================================================== */
 
-
-/* ABRIR AO PASSAR O MOUSE */
-
 collectionDropdown?.addEventListener("mouseenter", () => {
 
     if (!desktopMedia.matches) return;
@@ -180,8 +181,6 @@ collectionDropdown?.addEventListener("mouseenter", () => {
 
 });
 
-
-/* FECHAR AO RETIRAR O MOUSE */
 
 collectionDropdown?.addEventListener("mouseleave", () => {
 
@@ -195,8 +194,6 @@ collectionDropdown?.addEventListener("mouseleave", () => {
 
 });
 
-
-/* MANTER ABERTO SOBRE O PAINEL */
 
 collectionMenu?.addEventListener("mouseenter", () => {
 
@@ -217,8 +214,6 @@ collectionMenu?.addEventListener("mouseleave", () => {
 
 });
 
-
-/* ABERTURA POR CLIQUE */
 
 collectionTrigger?.addEventListener("click", (event) => {
 
@@ -242,8 +237,6 @@ collectionTrigger?.addEventListener("click", (event) => {
 });
 
 
-/* NAVEGAÇÃO POR TECLADO */
-
 collectionDropdown?.addEventListener("focusout", (event) => {
 
     if (!collectionDropdown.contains(event.relatedTarget)) {
@@ -259,9 +252,6 @@ collectionDropdown?.addEventListener("focusout", (event) => {
    05. MEGA MENU — CATEGORIAS
 ================================================== */
 
-
-/* ABRIR AO PASSAR O MOUSE */
-
 megaDropdown?.addEventListener("mouseenter", () => {
 
     if (!desktopMedia.matches) return;
@@ -270,8 +260,6 @@ megaDropdown?.addEventListener("mouseenter", () => {
 
 });
 
-
-/* FECHAR AO RETIRAR O MOUSE */
 
 megaDropdown?.addEventListener("mouseleave", () => {
 
@@ -285,8 +273,6 @@ megaDropdown?.addEventListener("mouseleave", () => {
 
 });
 
-
-/* MANTER ABERTO SOBRE O PAINEL */
 
 megaMenu?.addEventListener("mouseenter", () => {
 
@@ -307,8 +293,6 @@ megaMenu?.addEventListener("mouseleave", () => {
 
 });
 
-
-/* ABERTURA POR CLIQUE */
 
 megaTrigger?.addEventListener("click", (event) => {
 
@@ -332,8 +316,6 @@ megaTrigger?.addEventListener("click", (event) => {
 });
 
 
-/* NAVEGAÇÃO POR TECLADO */
-
 megaDropdown?.addEventListener("focusout", (event) => {
 
     if (!megaDropdown.contains(event.relatedTarget)) {
@@ -349,9 +331,6 @@ megaDropdown?.addEventListener("focusout", (event) => {
    06. NAVEGAÇÃO E FECHAMENTO AUTOMÁTICO
 ================================================== */
 
-
-/* FECHAR AO SELECIONAR UM LINK */
-
 mainNav?.querySelectorAll("a").forEach((link) => {
 
     link.addEventListener("click", () => {
@@ -363,8 +342,6 @@ mainNav?.querySelectorAll("a").forEach((link) => {
 
 });
 
-
-/* FECHAR AO PASSAR SOBRE OUTROS LINKS */
 
 mainNav?.querySelectorAll(":scope > a.nav-link").forEach((link) => {
 
@@ -380,8 +357,6 @@ mainNav?.querySelectorAll(":scope > a.nav-link").forEach((link) => {
 
 });
 
-
-/* FECHAR AO CLICAR FORA */
 
 document.addEventListener("click", (event) => {
 
@@ -428,6 +403,7 @@ document.addEventListener("keydown", (event) => {
 
         closeCollectionMenu();
         collectionTrigger?.focus();
+
         return;
 
     }
@@ -436,6 +412,7 @@ document.addEventListener("keydown", (event) => {
 
         closeCategoriesMenu();
         megaTrigger?.focus();
+
         return;
 
     }
@@ -444,6 +421,7 @@ document.addEventListener("keydown", (event) => {
 
         closeSearchPanel();
         searchToggle?.focus();
+
         return;
 
     }
@@ -457,8 +435,6 @@ document.addEventListener("keydown", (event) => {
 
 });
 
-
-/* FECHAR AO ALTERAR O TAMANHO DA TELA */
 
 desktopMedia.addEventListener("change", () => {
 
@@ -537,35 +513,109 @@ searchToggle?.addEventListener("click", (event) => {
 
 
 /* ==================================================
-   08. SACOLA DE COMPRAS
+   08. ENVIO DA PESQUISA
 ================================================== */
 
-let bagCount = 0;
-
-const bagCounter = document.querySelector(
-    "#cartCount, .cart-count, .bag-count"
-);
-
-const cartLink = document.querySelector("#cartLink");
+const searchForm = document.querySelector(".search-form");
 
 
-/* ATUALIZAR CONTADOR */
+searchForm?.addEventListener("submit", (event) => {
 
-function updateBagCounter() {
+    const query = searchInput?.value.trim() || "";
 
-    if (bagCounter) {
+    if (!query) {
 
-        bagCounter.textContent = String(bagCount);
+        event.preventDefault();
+
+        showToast("Digite o nome de um produto ou marca.");
+
+        searchInput?.focus();
+
+        return;
 
     }
 
-}
+    searchInput.value = query;
+
+    /*
+        O formulário será enviado normalmente
+        para a rota configurada no base.html.
+
+        Não utilizar preventDefault() aqui
+        quando a pesquisa for válida.
+    */
+
+});
 
 
-updateBagCounter();
+/* ==================================================
+   09. SACOLA DE COMPRAS
+================================================== */
+
+/*
+    Todo o gerenciamento da sacola é realizado
+    pelo arquivo cart.js.
+
+    Chave utilizada:
+    perfil_store_cart
+
+    Não criar contadores independentes.
+*/
 
 
-/* ADICIONAR PRODUTOS */
+/* ABRIR PÁGINA DO CARRINHO */
+
+cartLink?.addEventListener("click", () => {
+
+    closeAllMegaMenus();
+    closeMobileMenu();
+    closeSearchPanel();
+
+    /*
+        Não utilizar event.preventDefault().
+
+        O navegador seguirá normalmente
+        o href definido no base.html.
+    */
+
+});
+
+
+/* ATUALIZAR CONTADOR REAL */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (
+        window.PerfilCart &&
+        typeof window.PerfilCart.updateCount === "function"
+    ) {
+
+        window.PerfilCart.updateCount();
+
+    }
+
+});
+
+
+/* ATUALIZAR AO RETORNAR PARA A PÁGINA */
+
+window.addEventListener("pageshow", () => {
+
+    if (
+        window.PerfilCart &&
+        typeof window.PerfilCart.updateCount === "function"
+    ) {
+
+        window.PerfilCart.updateCount();
+
+    }
+
+});
+
+
+/* ==================================================
+   10. COMPRA RÁPIDA
+================================================== */
 
 document.querySelectorAll(".quick-add").forEach((button) => {
 
@@ -574,14 +624,42 @@ document.querySelectorAll(".quick-add").forEach((button) => {
         event.preventDefault();
         event.stopPropagation();
 
-        bagCount += 1;
 
-        updateBagCounter();
+        /* LOCALIZAR CARD DO PRODUTO */
 
-        const productName = button.dataset.product || "Produto";
+        const productCard = button.closest(".product-card");
+
+
+        /* LOCALIZAR LINK DO PRODUTO */
+
+        const productUrl =
+            button.dataset.url ||
+            button.dataset.productUrl ||
+            productCard?.dataset.url ||
+            productCard?.querySelector(
+                "a.product-image, a.product-name, a.product-link"
+            )?.getAttribute("href") ||
+            productCard?.querySelector(
+                'a[href*="/produto/"], a[href*="/product/"]'
+            )?.getAttribute("href");
+
+
+        /*
+            Encaminhar para os detalhes do produto,
+            permitindo escolher tamanho e quantidade.
+        */
+
+        if (productUrl && productUrl !== "#") {
+
+            window.location.href = productUrl;
+
+            return;
+
+        }
+
 
         showToast(
-            `${productName} foi adicionado à sacola.`
+            "Abra os detalhes do produto para adicioná-lo à sacola."
         );
 
     });
@@ -589,33 +667,8 @@ document.querySelectorAll(".quick-add").forEach((button) => {
 });
 
 
-/* CLIQUE NA SACOLA */
-
-cartLink?.addEventListener("click", (event) => {
-
-    event.preventDefault();
-
-    if (bagCount === 0) {
-
-        showToast("Sua sacola está vazia.");
-
-    } else if (bagCount === 1) {
-
-        showToast("Você possui 1 produto na sacola.");
-
-    } else {
-
-        showToast(
-            `Você possui ${bagCount} produtos na sacola.`
-        );
-
-    }
-
-});
-
-
 /* ==================================================
-   09. NOTIFICAÇÕES — TOAST
+   11. NOTIFICAÇÕES — TOAST
 ================================================== */
 
 const toast = document.querySelector("#toast");
@@ -643,46 +696,20 @@ function showToast(message) {
 
 
 /* ==================================================
-   10. NEWSLETTER
+   12. NEWSLETTER
 ================================================== */
 
-const newsletterForm = document.querySelector(
-    "#newsletterForm"
-);
+/*
+    O formulário de newsletter agora é controlado
+    exclusivamente pelo arquivo newsletter.js.
 
-
-newsletterForm?.addEventListener("submit", (event) => {
-
-    event.preventDefault();
-
-    const email = document.querySelector("#email");
-
-    const message = document.querySelector(
-        "#newsletterMessage"
-    );
-
-    if (!email?.checkValidity()) {
-
-        email?.reportValidity();
-
-        return;
-
-    }
-
-    if (message) {
-
-        message.textContent =
-            "Cadastro demonstrativo recebido. A integração de e-mail será configurada futuramente.";
-
-    }
-
-    event.currentTarget.reset();
-
-});
+    O evento demonstrativo anterior foi removido
+    para evitar conflitos e cadastros falsos.
+*/
 
 
 /* ==================================================
-   11. ORDENAÇÃO DOS PRODUTOS
+   13. ORDENAÇÃO DOS PRODUTOS
 ================================================== */
 
 const sortProducts = document.querySelector("#sortProducts");
@@ -713,6 +740,34 @@ sortProducts?.addEventListener("change", () => {
                 b.dataset.name || "",
                 "pt-BR"
             );
+
+        });
+
+    }
+
+
+    /* MENOR PREÇO */
+
+    if (selectedOption === "price-asc") {
+
+        cards.sort((a, b) => {
+
+            return Number(a.dataset.price || 0) -
+                   Number(b.dataset.price || 0);
+
+        });
+
+    }
+
+
+    /* MAIOR PREÇO */
+
+    if (selectedOption === "price-desc") {
+
+        cards.sort((a, b) => {
+
+            return Number(b.dataset.price || 0) -
+                   Number(a.dataset.price || 0);
 
         });
 
