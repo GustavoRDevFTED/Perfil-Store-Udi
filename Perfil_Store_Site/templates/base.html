@@ -4,34 +4,61 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
         content="Perfil Store — Estilo para todas as ocasiões. Conheça nossa coleção de roupas, acessórios e perfumaria masculina.">
 
     <meta name="theme-color" content="#f8f7f4">
 
-    <title>{% block title %}Perfil Store — Estilo para todas as ocasiões{% endblock %}</title>
+    <title>
+        {% block title %}
+        Perfil Store — Estilo para todas as ocasiões
+        {% endblock %}
+    </title>
 
-    <!-- Ícone do site -->
-    <link rel="icon" type="image/png"
-        href="{{ url_for('static', filename='images/products/logo-perfil-store.png') }}">
 
-    <!-- Fontes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- ÍCONE DO SITE -->
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='images/products/logo-perfil-store.png') }}"
+    >
+
+
+    <!-- FONTES -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
-        rel="stylesheet">
+        rel="stylesheet"
+    >
 
-    <!-- CSS principal -->
-    <link rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}">
 
-    {% block extra_css %}{% endblock %}
+    <!-- CSS PRINCIPAL -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+
+    <!-- CSS ESPECÍFICO DE CADA PÁGINA -->
+
+    {% block extra_css %}
+    {% endblock %}
 
 </head>
+
 
 <body>
 
@@ -42,12 +69,17 @@
     <div class="announcement-bar">
 
         <p>
+
             PERFIL STORE
+
             <span>—</span>
+
             ESTILO PARA TODAS AS OCASIÕES.
+
         </p>
 
     </div>
+
 
     <!-- =====================================
          CABEÇALHO
@@ -57,74 +89,103 @@
 
         <div class="header-inner">
 
-            <!-- Menu mobile -->
+
+            <!-- MENU MOBILE -->
+
             <button
                 type="button"
                 class="menu-toggle"
                 id="menuToggle"
                 aria-label="Abrir menu"
                 aria-expanded="false"
-                aria-controls="mainNav">
+                aria-controls="mainNav"
+            >
 
                 <span></span>
+
                 <span></span>
 
             </button>
 
-            <!-- Logo original Perfil Store -->
-            <a href="{{ url_for('home') }}"
+
+            <!-- LOGO PERFIL STORE -->
+
+            <a
+                href="{{ url_for('home') }}"
                 class="brand-logo"
-                aria-label="Perfil Store - Página inicial">
+                aria-label="Perfil Store - Página inicial"
+            >
 
                 <img
                     src="{{ url_for('static', filename='images/products/logo-perfil-store.png') }}"
                     alt="Perfil Store"
-                    class="brand-logo-image">
+                    class="brand-logo-image"
+                >
 
             </a>
+
 
             <!-- =====================================
                  NAVEGAÇÃO PRINCIPAL
             ====================================== -->
 
-            <nav class="main-nav"
+            <nav
+                class="main-nav"
                 id="mainNav"
-                aria-label="Navegação principal">
+                aria-label="Navegação principal"
+            >
 
-                <!-- Início -->
-                <a href="{{ url_for('home') }}" class="nav-link">
+
+                <!-- INÍCIO -->
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="nav-link"
+                >
                     Início
                 </a>
 
-                <!-- Novidades -->
-                <a href="{{ url_for('home') }}#novidades" class="nav-link">
+
+                <!-- NOVIDADES -->
+
+                <a
+                    href="{{ url_for('home') }}#novidades"
+                    class="nav-link"
+                >
                     Novidades
                 </a>
+
 
                 <!-- =====================================
                      MEGA MENU - COLEÇÃO
                 ====================================== -->
 
-                <div class="collection-dropdown" id="collectionDropdown">
+                <div
+                    class="collection-dropdown"
+                    id="collectionDropdown"
+                >
 
                     <button
                         type="button"
                         class="nav-link collection-trigger"
                         id="collectionTrigger"
                         aria-expanded="false"
-                        aria-controls="collectionMenu">
-
+                        aria-controls="collectionMenu"
+                    >
                         Coleção
-
                     </button>
+
 
                     <div
                         class="collection-mega-menu"
-                        id="collectionMenu">
+                        id="collectionMenu"
+                    >
 
                         <div class="collection-menu-content">
 
+
                             <!-- COLUNA 1 - VESTUÁRIO -->
+
                             <div class="collection-menu-column">
 
                                 <h3>Vestuário</h3>
@@ -147,38 +208,66 @@
 
                             </div>
 
+
                             <!-- COLUNA 2 - MARCAS -->
+
                             <div class="collection-menu-column">
 
                                 <h3>Marcas</h3>
 
-                                <a href="{{ url_for('home', q='Armani Exchange') }}#colecao">
+                                <a href="{{ url_for('search', q='Armani Exchange') }}">
                                     Armani Exchange
                                 </a>
 
-                                <a href="{{ url_for('home', q='Boss') }}#colecao">
+                                <a href="{{ url_for('search', q='Boss') }}">
                                     Hugo Boss
                                 </a>
 
-                                <a href="{{ url_for('home', q='Calvin Klein') }}#colecao">
+                                <a href="{{ url_for('search', q='Calvin Klein') }}">
                                     Calvin Klein
                                 </a>
 
-                                <a href="{{ url_for('home', q='Tommy Hilfiger') }}#colecao">
+                                <a href="{{ url_for('search', q='Tommy Hilfiger') }}">
                                     Tommy Hilfiger
                                 </a>
 
-                                <a href="{{ url_for('home', q='Ralph Lauren') }}#colecao">
+                                <a href="{{ url_for('search', q='Ralph Lauren') }}">
                                     Ralph Lauren
                                 </a>
 
-                                <a href="{{ url_for('home', q='Colcci') }}#colecao">
+                                <a href="{{ url_for('search', q='Colcci') }}">
                                     Colcci
+                                </a>
+
+                                <a href="{{ url_for('search', q='Lacoste') }}">
+                                    Lacoste
+                                </a>
+
+                                <a href="{{ url_for('search', q='Aramis') }}">
+                                    Aramis
+                                </a>
+
+                                <a href="{{ url_for('search', q='TXC') }}">
+                                    TXC
+                                </a>
+
+                                <a href="{{ url_for('search', q='Ellus') }}">
+                                    Ellus
+                                </a>
+
+                                <a href="{{ url_for('search', q='Dunlop') }}">
+                                    Dunlop
+                                </a>
+
+                                <a href="{{ url_for('search', q='Levis') }}">
+                                    Levi's
                                 </a>
 
                             </div>
 
+
                             <!-- COLUNA 3 - ACESSÓRIOS E PERFUMARIA -->
+
                             <div class="collection-menu-column">
 
                                 <h3>Acessórios</h3>
@@ -197,7 +286,9 @@
 
                             </div>
 
+
                             <!-- COLUNA 4 - EXPLORE -->
+
                             <div class="collection-menu-column">
 
                                 <h3>Explore</h3>
@@ -226,28 +317,37 @@
 
                 </div>
 
+
                 <!-- =====================================
                      MEGA MENU - CATEGORIAS
                 ====================================== -->
 
-                <div class="mega-dropdown" id="megaDropdown">
+                <div
+                    class="mega-dropdown"
+                    id="megaDropdown"
+                >
 
                     <button
                         type="button"
                         class="mega-trigger"
                         id="megaTrigger"
                         aria-expanded="false"
-                        aria-controls="megaMenu">
-
+                        aria-controls="megaMenu"
+                    >
                         Categorias
-
                     </button>
 
-                    <div class="mega-menu" id="megaMenu">
+
+                    <div
+                        class="mega-menu"
+                        id="megaMenu"
+                    >
 
                         <div class="mega-menu-content">
 
-                            <!-- Roupas -->
+
+                            <!-- ROUPAS -->
+
                             <div class="mega-column">
 
                                 <h3>Roupas</h3>
@@ -270,7 +370,9 @@
 
                             </div>
 
-                            <!-- Acessórios -->
+
+                            <!-- ACESSÓRIOS -->
+
                             <div class="mega-column">
 
                                 <h3>Acessórios</h3>
@@ -281,7 +383,9 @@
 
                             </div>
 
-                            <!-- Perfumaria -->
+
+                            <!-- PERFUMARIA -->
+
                             <div class="mega-column">
 
                                 <h3>Perfumaria</h3>
@@ -292,7 +396,9 @@
 
                             </div>
 
-                            <!-- Destaque editorial -->
+
+                            <!-- DESTAQUE EDITORIAL -->
+
                             <div class="mega-column mega-feature">
 
                                 <span class="eyebrow">
@@ -300,12 +406,17 @@
                                 </span>
 
                                 <h3>
+
                                     Estilo para todas<br>
+
                                     as ocasiões.
+
                                 </h3>
 
-                                <a href="{{ url_for('home') }}#colecao"
-                                    class="mega-feature-link">
+                                <a
+                                    href="{{ url_for('home') }}#colecao"
+                                    class="mega-feature-link"
+                                >
 
                                     EXPLORAR COLEÇÃO ↗
 
@@ -319,12 +430,18 @@
 
                 </div>
 
-                <!-- Sobre nós -->
-                <a href="{{ url_for('home') }}#sobre" class="nav-link">
+
+                <!-- SOBRE NÓS -->
+
+                <a
+                    href="{{ url_for('home') }}#sobre"
+                    class="nav-link"
+                >
                     Sobre nós
                 </a>
 
             </nav>
+
 
             <!-- =====================================
                  AÇÕES DO CABEÇALHO
@@ -332,12 +449,17 @@
 
             <div class="header-actions">
 
-                <!-- Pesquisa -->
+
+                <!-- BOTÃO DE PESQUISA -->
+
                 <button
                     type="button"
                     class="header-action search-trigger"
                     id="searchToggle"
-                    aria-label="Pesquisar produtos">
+                    aria-label="Pesquisar produtos"
+                    aria-expanded="false"
+                    aria-controls="searchPanel"
+                >
 
                     <svg
                         viewBox="0 0 24 24"
@@ -348,9 +470,14 @@
                         stroke-width="1.5"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        aria-hidden="true">
+                        aria-hidden="true"
+                    >
 
-                        <circle cx="11" cy="11" r="7"></circle>
+                        <circle
+                            cx="11"
+                            cy="11"
+                            r="7"
+                        ></circle>
 
                         <path d="m16 16 4 4"></path>
 
@@ -358,11 +485,15 @@
 
                 </button>
 
-                <!-- Sacola de compras -->
-                <a href="{{ url_for('cart') }}"
+
+                <!-- SACOLA DE COMPRAS -->
+
+                <a
+                    href="{{ url_for('cart') }}"
                     class="header-action cart-link"
                     id="cartLink"
-                    aria-label="Sacola de compras">
+                    aria-label="Sacola de compras"
+                >
 
                     <svg
                         viewBox="0 0 24 24"
@@ -373,7 +504,8 @@
                         stroke-width="1.5"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                        aria-hidden="true">
+                        aria-hidden="true"
+                    >
 
                         <path d="M5 8h14l1 13H4L5 8Z"></path>
 
@@ -381,7 +513,13 @@
 
                     </svg>
 
-                    <span class="cart-count" id="cartCount">
+
+                    <!-- CONTADOR DO CARRINHO -->
+
+                    <span
+                        class="cart-count"
+                        id="cartCount"
+                    >
                         0
                     </span>
 
@@ -391,26 +529,38 @@
 
         </div>
 
+
         <!-- =====================================
              PAINEL DE PESQUISA
         ====================================== -->
 
-        <div class="search-panel" id="searchPanel">
+        <div
+            class="search-panel"
+            id="searchPanel"
+        >
 
             <form
-                action="{{ url_for('home') }}"
+                action="{{ url_for('search') }}"
                 method="GET"
-                class="search-form">
+                class="search-form"
+            >
 
                 <input
                     type="search"
                     name="q"
                     id="searchInput"
+                    value="{{ request.args.get('q', '') }}"
                     placeholder="O que você está procurando?"
-                    aria-label="Pesquisar produtos">
+                    aria-label="Pesquisar produtos"
+                    autocomplete="off"
+                    maxlength="100"
+                    required
+                >
 
                 <button type="submit">
+
                     PESQUISAR ↗
+
                 </button>
 
             </form>
@@ -419,6 +569,7 @@
 
     </header>
 
+
     <!-- =====================================
          CONTEÚDO PRINCIPAL
     ====================================== -->
@@ -426,9 +577,11 @@
     <main id="mainContent">
 
         {% block content %}
+
         {% endblock %}
 
     </main>
+
 
     <!-- =====================================
          RODAPÉ
@@ -438,23 +591,30 @@
 
         <div class="footer-main">
 
-            <!-- Identidade da marca -->
+
+            <!-- IDENTIDADE DA MARCA -->
+
             <div class="footer-brand">
 
-                <a href="{{ url_for('home') }}"
+                <a
+                    href="{{ url_for('home') }}"
                     class="footer-logo"
-                    aria-label="Perfil Store - Página inicial">
+                    aria-label="Perfil Store - Página inicial"
+                >
 
                     <img
                         src="{{ url_for('static', filename='images/products/logo-perfil-store.png') }}"
                         alt="Perfil Store"
                         class="footer-logo-image"
-                        loading="lazy">
+                        loading="lazy"
+                    >
 
                 </a>
 
                 <p>
+
                     Estilo para todas as ocasiões.
+
                 </p>
 
                 <span class="footer-description">
@@ -467,7 +627,9 @@
 
             </div>
 
-            <!-- Explore -->
+
+            <!-- EXPLORE -->
+
             <div class="footer-column">
 
                 <h3>EXPLORE</h3>
@@ -490,7 +652,9 @@
 
             </div>
 
-            <!-- Categorias -->
+
+            <!-- CATEGORIAS -->
+
             <div class="footer-column">
 
                 <h3>CATEGORIAS</h3>
@@ -521,12 +685,18 @@
 
             </div>
 
-            <!-- Atendimento -->
+
+            <!-- ATENDIMENTO -->
+
             <div class="footer-column">
 
                 <h3>ATENDIMENTO</h3>
 
-                <a href="#">
+                <a
+                    href="https://wa.me/5534999978776?text=Ol%C3%A1%2C%20Perfil%20Store%21"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     Fale conosco
                 </a>
 
@@ -546,44 +716,65 @@
 
         </div>
 
-        <!-- Direitos autorais -->
+
+        <!-- DIREITOS AUTORAIS -->
+
         <div class="footer-bottom">
 
             <p>
+
                 © {{ current_year if current_year is defined else '2026' }}
+
                 PERFIL STORE. TODOS OS DIREITOS RESERVADOS.
+
             </p>
 
             <span>
+
                 ESTILO PARA TODAS AS OCASIÕES.
+
             </span>
 
         </div>
 
     </footer>
 
+
     <!-- =====================================
-         NOTIFICAÇÃO
+         NOTIFICAÇÕES
     ====================================== -->
 
     <div
         class="toast"
         id="toast"
         role="status"
-        aria-live="polite">
-    </div>
+        aria-live="polite"
+    ></div>
+
 
     <!-- =====================================
-         JAVASCRIPT
+         JAVASCRIPT PRINCIPAL
     ====================================== -->
 
-    <!-- JavaScript principal -->
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script
+        src="{{ url_for('static', filename='js/main.js') }}"
+    ></script>
 
-    <!-- JavaScript do carrinho -->
-    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
 
-    {% block extra_js %}{% endblock %}
+    <!-- =====================================
+         JAVASCRIPT DO CARRINHO
+    ====================================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/cart.js') }}"
+    ></script>
+
+
+    <!-- JAVASCRIPT ESPECÍFICO DE CADA PÁGINA -->
+
+    {% block extra_js %}
+
+    {% endblock %}
 
 </body>
 

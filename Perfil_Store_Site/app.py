@@ -1,6 +1,8 @@
 import os
+import re
+import unicodedata
 
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, request, redirect, url_for
 
 app = Flask(__name__)
 
@@ -1242,8 +1244,59 @@ def inject_categories():
     }
 
 
+# =====================================
+# PESQUISA DO CATÁLOGO
+# =====================================
+
+def normalize_search(value):
+    value = unicodedata.normalize("NFKD", str(value or "").casefold())
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    value = re.sub(r"\ba\s*[|/.-]\s*x\b", "ax", value)
+    value = value.replace("'", "")
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+SEARCH_ALIASES = [
+    ({"ax", "aix"}, "ax aix armani exchange"),
+    ({"calvin", "klein"}, "ck calvin klein"),
+    ({"boss"}, "hugo boss"),
+    ({"tommy"}, "tommy hilfiger"),
+    ({"ralph"}, "ralph lauren"),
+]
+
+
+def search_products(query):
+    terms = normalize_search(query).split()
+    if not terms:
+        return []
+
+    results = []
+    for product in get_all_products():
+        text = normalize_search(" ".join(str(product.get(field, "") or "")
+            for field in ("name", "slug", "category", "color", "brand", "description")))
+        words = set(text.split())
+        for triggers, aliases in SEARCH_ALIASES:
+            if triggers & words:
+                text += " " + aliases
+        words = text.split()
+        if all(any(word == term or (len(term) >= 3 and word.startswith(term))
+                   for word in words) for term in terms):
+            results.append(product)
+    return results
+
+
+@app.route("/pesquisa")
+def search():
+    query = request.args.get("q", "").strip()[:100]
+    return render_template("search.html", query=query,
+                           products=search_products(query))
+
+
 @app.route("/")
 def home():
+
+    if "q" in request.args:
+        return redirect(url_for("search", q=request.args.get("q", "")[:100]))
 
     products = [
         {

@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}
+Pesquisa{% if query %}: {{ query }}{% endif %} — Perfil Store
+{% endblock %}
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/search.css') }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="search-page">
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="search-breadcrumb">
+
+        <a href="{{ url_for('home') }}">INÍCIO</a>
+
+        <span>/</span>
+
+        <span>PESQUISA</span>
+
+    </nav>
+
+
+    <!-- CABEÇALHO DA PESQUISA -->
+
+    <header class="search-page-header">
+
+        <span class="search-eyebrow">
+            PERFIL STORE — ENCONTRE SEU ESTILO
+        </span>
+
+        <h1>
+            Resultados da <em>pesquisa.</em>
+        </h1>
+
+        <p>
+            Encontre as peças que combinam com você.
+        </p>
+
+        <form
+            action="{{ url_for('search') }}"
+            method="GET"
+            class="search-page-form"
+        >
+
+            <input
+                type="search"
+                name="q"
+                value="{{ query }}"
+                placeholder="Pesquise por produto, marca ou cor..."
+                aria-label="Pesquisar produtos"
+                autocomplete="off"
+                maxlength="100"
+                required
+            >
+
+            <button type="submit" aria-label="Pesquisar">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    width="22"
+                    height="22"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 4 4"></path>
+                </svg>
+
+            </button>
+
+        </form>
+
+    </header>
+
+
+    <!-- SUGESTÕES DE PESQUISA -->
+
+    <div class="search-suggestions">
+
+        <span>SUGESTÕES:</span>
+
+        <a href="{{ url_for('search', q='Armani Exchange') }}">
+            Armani Exchange
+        </a>
+
+        <a href="{{ url_for('search', q='Boss') }}">
+            Boss
+        </a>
+
+        <a href="{{ url_for('search', q='Calvin Klein') }}">
+            Calvin Klein
+        </a>
+
+        <a href="{{ url_for('search', q='Tommy Hilfiger') }}">
+            Tommy Hilfiger
+        </a>
+
+        <a href="{{ url_for('search', q='Ralph Lauren') }}">
+            Ralph Lauren
+        </a>
+
+        <a href="{{ url_for('search', q='Lacoste') }}">
+            Lacoste
+        </a>
+
+        <a href="{{ url_for('search', q='Colcci') }}">
+            Colcci
+        </a>
+
+        <a href="{{ url_for('search', q='TXC') }}">
+            TXC
+        </a>
+
+    </div>
+
+
+    {% if query %}
+
+        <!-- CONTADOR DE RESULTADOS -->
+
+        <div class="search-results-toolbar">
+
+            <div>
+
+                <h2>
+                    Resultados para "{{ query }}"
+                </h2>
+
+                <p>
+
+                    {% if products|length == 1 %}
+
+                        1 produto encontrado
+
+                    {% else %}
+
+                        {{ products|length }} produtos encontrados
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            <a
+                href="{{ url_for('home') }}#categorias"
+                class="search-continue-link"
+            >
+                EXPLORAR COLEÇÃO ↗
+            </a>
+
+        </div>
+
+
+        {% if products %}
+
+            <!-- GRID DE PRODUTOS -->
+
+            <div class="search-products-grid">
+
+                {% for product in products %}
+
+                <article class="search-product-card">
+
+                    <!-- IMAGENS -->
+
+                    <a
+                        href="{{ url_for('product_detail', slug=product.slug) }}"
+                        class="search-product-image"
+                        aria-label="Visualizar {{ product.name }}"
+                    >
+
+                        {% if product.image %}
+
+                            <img
+                                src="{{ url_for('static', filename=product.image) }}"
+                                alt="{{ product.name }}"
+                                class="search-image-front"
+                                loading="lazy"
+                            >
+
+                            {% if product.images|default([])|length > 1 %}
+
+                                <img
+                                    src="{{ url_for('static', filename=product.images[1].src) }}"
+                                    alt="{{ product.images[1].alt }}"
+                                    class="search-image-back"
+                                    loading="lazy"
+                                >
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <div class="search-image-placeholder">
+
+                                <img
+                                    src="{{ url_for('static', filename='images/products/logo-perfil-store.png') }}"
+                                    alt="Imagem indisponível — Perfil Store"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+                        {% endif %}
+
+
+                        {% if product.tag %}
+
+                            <span class="search-product-tag">
+                                {{ product.tag }}
+                            </span>
+
+                        {% endif %}
+
+                    </a>
+
+
+                    <!-- INFORMAÇÕES DO PRODUTO -->
+
+                    <div class="search-product-info">
+
+                        <span class="search-product-category">
+                            {{ product.category }}
+                        </span>
+
+                        <a
+                            href="{{ url_for('product_detail', slug=product.slug) }}"
+                            class="search-product-name"
+                        >
+                            {{ product.name }}
+                        </a>
+
+                        <span class="search-product-color">
+                            {{ product.color }}
+                        </span>
+
+                        <p class="search-product-price">
+                            {{ product.price_label }}
+                        </p>
+
+                        <a
+                            href="{{ url_for('product_detail', slug=product.slug) }}"
+                            class="search-product-button"
+                        >
+                            VER PRODUTO
+
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+            <!-- NENHUM PRODUTO ENCONTRADO -->
+
+            <div class="search-empty">
+
+                <div class="search-empty-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="45"
+                        height="45"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m16 16 4 4"></path>
+                    </svg>
+
+                </div>
+
+                <h2>
+                    Nenhum produto encontrado.
+                </h2>
+
+                <p>
+                    Não encontramos produtos correspondentes
+                    à pesquisa "{{ query }}".
+
+                    Tente pesquisar por outra marca,
+                    categoria, cor ou nome de produto.
+                </p>
+
+                <a
+                    href="{{ url_for('home') }}#categorias"
+                    class="search-empty-button"
+                >
+                    EXPLORAR COLEÇÃO ↗
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+    {% else %}
+
+        <!-- PESQUISA SEM TERMO -->
+
+        <div class="search-empty">
+
+            <h2>
+                O que você está procurando?
+            </h2>
+
+            <p>
+                Digite o nome de um produto, marca,
+                categoria ou cor para começar.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
