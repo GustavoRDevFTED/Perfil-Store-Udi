@@ -83,24 +83,153 @@
 
             </a>
 
-            <!-- Navegação -->
+            <!-- =====================================
+                 NAVEGAÇÃO PRINCIPAL
+            ====================================== -->
+
             <nav class="main-nav"
                 id="mainNav"
                 aria-label="Navegação principal">
 
+                <!-- Início -->
                 <a href="{{ url_for('home') }}" class="nav-link">
                     Início
                 </a>
 
+                <!-- Novidades -->
                 <a href="{{ url_for('home') }}#novidades" class="nav-link">
                     Novidades
                 </a>
 
-                <a href="{{ url_for('home') }}#colecao" class="nav-link">
-                    Coleção
-                </a>
+                <!-- =====================================
+                     MEGA MENU - COLEÇÃO
+                ====================================== -->
 
-                <!-- Mega menu -->
+                <div class="collection-dropdown" id="collectionDropdown">
+
+                    <button
+                        type="button"
+                        class="nav-link collection-trigger"
+                        id="collectionTrigger"
+                        aria-expanded="false"
+                        aria-controls="collectionMenu">
+
+                        Coleção
+
+                    </button>
+
+                    <div
+                        class="collection-mega-menu"
+                        id="collectionMenu">
+
+                        <div class="collection-menu-content">
+
+                            <!-- COLUNA 1 - VESTUÁRIO -->
+                            <div class="collection-menu-column">
+
+                                <h3>Vestuário</h3>
+
+                                <a href="{{ url_for('category', slug='camisetas') }}">
+                                    Camisetas
+                                </a>
+
+                                <a href="{{ url_for('category', slug='camisas') }}">
+                                    Camisas
+                                </a>
+
+                                <a href="{{ url_for('category', slug='calcas') }}">
+                                    Calças
+                                </a>
+
+                                <a href="{{ url_for('category', slug='bermudas') }}">
+                                    Bermudas
+                                </a>
+
+                            </div>
+
+                            <!-- COLUNA 2 - MARCAS -->
+                            <div class="collection-menu-column">
+
+                                <h3>Marcas</h3>
+
+                                <a href="{{ url_for('home', q='Armani Exchange') }}#colecao">
+                                    Armani Exchange
+                                </a>
+
+                                <a href="{{ url_for('home', q='Boss') }}#colecao">
+                                    Hugo Boss
+                                </a>
+
+                                <a href="{{ url_for('home', q='Calvin Klein') }}#colecao">
+                                    Calvin Klein
+                                </a>
+
+                                <a href="{{ url_for('home', q='Tommy Hilfiger') }}#colecao">
+                                    Tommy Hilfiger
+                                </a>
+
+                                <a href="{{ url_for('home', q='Ralph Lauren') }}#colecao">
+                                    Ralph Lauren
+                                </a>
+
+                                <a href="{{ url_for('home', q='Colcci') }}#colecao">
+                                    Colcci
+                                </a>
+
+                            </div>
+
+                            <!-- COLUNA 3 - ACESSÓRIOS E PERFUMARIA -->
+                            <div class="collection-menu-column">
+
+                                <h3>Acessórios</h3>
+
+                                <a href="{{ url_for('category', slug='bones') }}">
+                                    Bonés
+                                </a>
+
+                                <h3 class="collection-subtitle">
+                                    Perfumaria
+                                </h3>
+
+                                <a href="{{ url_for('category', slug='perfumes') }}">
+                                    Perfumes
+                                </a>
+
+                            </div>
+
+                            <!-- COLUNA 4 - EXPLORE -->
+                            <div class="collection-menu-column">
+
+                                <h3>Explore</h3>
+
+                                <a href="{{ url_for('home') }}#colecao">
+                                    Toda a coleção
+                                </a>
+
+                                <a href="{{ url_for('home') }}#novidades">
+                                    Novidades
+                                </a>
+
+                                <a href="{{ url_for('home') }}#categorias">
+                                    Todas as categorias
+                                </a>
+
+                                <a href="{{ url_for('home') }}#sobre">
+                                    Conheça a Perfil Store
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- =====================================
+                     MEGA MENU - CATEGORIAS
+                ====================================== -->
+
                 <div class="mega-dropdown" id="megaDropdown">
 
                     <button
@@ -190,13 +319,17 @@
 
                 </div>
 
+                <!-- Sobre nós -->
                 <a href="{{ url_for('home') }}#sobre" class="nav-link">
                     Sobre nós
                 </a>
 
             </nav>
 
-            <!-- Ações do cabeçalho -->
+            <!-- =====================================
+                 AÇÕES DO CABEÇALHO
+            ====================================== -->
+
             <div class="header-actions">
 
                 <!-- Pesquisa -->
@@ -258,7 +391,10 @@
 
         </div>
 
-        <!-- Painel de pesquisa -->
+        <!-- =====================================
+             PAINEL DE PESQUISA
+        ====================================== -->
+
         <div class="search-panel" id="searchPanel">
 
             <form
@@ -426,7 +562,10 @@
 
     </footer>
 
-    <!-- Notificação -->
+    <!-- =====================================
+         NOTIFICAÇÃO
+    ====================================== -->
+
     <div
         class="toast"
         id="toast"
@@ -434,7 +573,10 @@
         aria-live="polite">
     </div>
 
-    <!-- JavaScript principal -->
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
     {% block extra_js %}{% endblock %}
