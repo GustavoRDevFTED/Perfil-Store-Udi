@@ -15,7 +15,7 @@
 
     <!-- Ícone do site -->
     <link rel="icon" type="image/png"
-        href="{{ url_for('static', filename='images/logo-perfil-store.png') }}">
+        href="{{ url_for('static', filename='images/products/logo-perfil-store.png') }}">
 
     <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -359,7 +359,7 @@
                 </button>
 
                 <!-- Sacola de compras -->
-                <a href="#"
+                <a href="{{ url_for('cart') }}"
                     class="header-action cart-link"
                     id="cartLink"
                     aria-label="Sacola de compras">
@@ -577,7 +577,11 @@
          JAVASCRIPT
     ====================================== -->
 
+    <!-- JavaScript principal -->
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <!-- JavaScript do carrinho -->
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
 
     {% block extra_js %}{% endblock %}
 

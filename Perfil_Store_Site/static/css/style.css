@@ -1627,6 +1627,191 @@ h2 em {
     font-size: 70px;
 }
 
+/* =========================================
+   PERFIL STORE - QUANTIDADE DO PRODUTO
+========================================= */
+
+.product-quantity-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.product-quantity-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #191919;
+}
+
+.product-quantity-control {
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    border: 1px solid #d7d3cc;
+}
+
+.product-quantity-control button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #191919;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.product-quantity-control button:hover:not(:disabled) {
+    background-color: #eae7e1;
+}
+
+.product-quantity-control button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.product-quantity-control input {
+    width: 48px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    color: #191919;
+    outline: none;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.product-quantity-control input::-webkit-inner-spin-button,
+.product-quantity-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+/* =========================================
+   BOTÃO ADICIONADO À SACOLA
+========================================= */
+
+.product-add-button {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.product-add-button.is-added {
+    background-color: #365b43;
+    border-color: #365b43;
+    color: #ffffff;
+}
+
+.product-add-button:disabled {
+    cursor: default;
+}
+
+
+/* =========================================
+   BOTÃO VISUALIZAR SACOLA
+========================================= */
+
+.product-view-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 20px;
+    margin-top: 12px;
+    border: 1px solid #191919;
+    background: transparent;
+    color: #191919;
+    text-decoration: none;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    transition: all 0.3s ease;
+}
+
+.product-view-cart:hover {
+    background-color: #191919;
+    color: #ffffff;
+}
+
+.product-view-cart[hidden] {
+    display: none !important;
+}
+
+.product-size-error[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   IMAGEM PADRÃO
+========================================= */
+
+.product-image-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   INFORMAÇÕES ADICIONAIS
+========================================= */
+
+.product-extra-information details p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.product-extra-information details p strong {
+    font-weight: 600;
+    color: #191919;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .product-quantity-section {
+        margin: 20px 0;
+    }
+
+    .product-quantity-control {
+        height: 44px;
+    }
+
+    .product-quantity-control button {
+        width: 40px;
+        height: 42px;
+    }
+
+    .product-quantity-control input {
+        height: 42px;
+        width: 44px;
+    }
+
+    .product-view-cart {
+        font-size: 10px;
+        letter-spacing: 1px;
+        min-height: 50px;
+    }
+
+}
 
 /* Responsividade */
 

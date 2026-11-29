@@ -1321,6 +1321,14 @@ def product_detail(slug):
         product=product
     )
 
+# =====================================
+# CARRINHO DE COMPRAS
+# =====================================
+
+@app.route("/carrinho")
+def cart():
+
+    return render_template("cart.html")
 
 @app.errorhandler(404)
 def not_found(error):

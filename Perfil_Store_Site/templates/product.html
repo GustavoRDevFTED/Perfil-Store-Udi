@@ -1,23 +1,40 @@
-
 {% extends "base.html" %}
 
-{% block title %}{{ product.name }} — ATELIER{% endblock %}
+{% block title %}{{ product.name }} — Perfil Store{% endblock %}
 
 {% block content %}
 
-<main class="product-detail-page">
+<div class="product-detail-page">
+
+    <!-- NAVEGAÇÃO DO PRODUTO -->
 
     <nav class="product-breadcrumb">
-        <a href="{{ url_for('home') }}">INÍCIO</a>
+
+        <a href="{{ url_for('home') }}">
+            INÍCIO
+        </a>
+
         <span>/</span>
-        <a href="{{ url_for('category', slug='camisetas') }}">CAMISETAS</a>
+
+        <a href="{{ url_for('category', slug=product.category_slug|default('camisetas', true)) }}">
+            {{ product.category | upper }}
+        </a>
+
         <span>/</span>
-        <span>{{ product.name | upper }}</span>
+
+        <span>
+            {{ product.name | upper }}
+        </span>
+
     </nav>
+
 
     <section class="product-detail">
 
-        <!-- Galeria de imagens -->
+        <!-- =====================================
+             GALERIA DE IMAGENS
+        ====================================== -->
+
         <div class="product-gallery">
 
             <div class="product-thumbnails">
@@ -31,15 +48,20 @@
                     aria-label="Visualizar {{ image.label }}"
                     aria-pressed="{{ 'true' if loop.first else 'false' }}"
                 >
+
                     <img
                         src="{{ url_for('static', filename=image.src) }}"
                         alt="{{ image.alt }}"
                     >
+
                 </button>
 
                 {% endfor %}
 
             </div>
+
+
+            <!-- IMAGEM PRINCIPAL -->
 
             <div class="product-main-image">
 
@@ -49,37 +71,60 @@
                     id="mainProductImage"
                     src="{{ url_for('static', filename=product.images[0].src) }}"
                     alt="{{ product.images[0].alt }}"
+                    fetchpriority="high"
                 >
 
                 {% else %}
 
                 <div class="product-image-placeholder">
-                    <span>A.</span>
+
+                    <img
+                        src="{{ url_for('static', filename='images/products/logo-perfil-store.png') }}"
+                        alt="Perfil Store"
+                    >
+
                 </div>
 
                 {% endif %}
 
+
                 {% if product.tag %}
+
                 <span class="product-detail-tag">
                     {{ product.tag }}
                 </span>
+
                 {% endif %}
 
             </div>
 
         </div>
 
-        <!-- Informações do produto -->
+
+        <!-- =====================================
+             INFORMAÇÕES DO PRODUTO
+        ====================================== -->
+
         <div class="product-detail-info">
 
             <p class="product-detail-eyebrow">
-                ATELIER — COLEÇÃO
+                PERFIL STORE — COLEÇÃO
             </p>
 
-            <h1>{{ product.name }}</h1>
+            <h1>
+                {{ product.name }}
+            </h1>
 
             <p class="product-detail-category">
-                {{ product.category }} · {{ product.color }}
+
+                {{ product.category }}
+
+                {% if product.color %}
+
+                · {{ product.color }}
+
+                {% endif %}
+
             </p>
 
             <div class="product-detail-price">
@@ -92,16 +137,23 @@
 
             <div class="product-detail-divider"></div>
 
-            <!-- Seleção de tamanho -->
+
+            <!-- =====================================
+                 SELEÇÃO DE TAMANHO
+            ====================================== -->
+
             {% if product.sizes %}
 
             <div class="product-size-section">
 
                 <div class="product-size-heading">
+
                     <span>TAMANHO</span>
+
                     <span id="selectedSizeLabel">
                         Selecione um tamanho
                     </span>
+
                 </div>
 
                 <div class="product-size-options">
@@ -133,7 +185,55 @@
 
             {% endif %}
 
-            <!-- Botão de compra -->
+
+            <!-- =====================================
+                 SELEÇÃO DE QUANTIDADE
+            ====================================== -->
+
+            <div class="product-quantity-section">
+
+                <span class="product-quantity-label">
+                    QUANTIDADE
+                </span>
+
+                <div class="product-quantity-control">
+
+                    <button
+                        type="button"
+                        id="decreaseQuantity"
+                        aria-label="Diminuir quantidade"
+                        disabled
+                    >
+                        −
+                    </button>
+
+                    <input
+                        type="number"
+                        id="productQuantity"
+                        value="1"
+                        min="1"
+                        max="99"
+                        aria-label="Quantidade do produto"
+                        readonly
+                    >
+
+                    <button
+                        type="button"
+                        id="increaseQuantity"
+                        aria-label="Aumentar quantidade"
+                    >
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 BOTÃO ADICIONAR À SACOLA
+            ====================================== -->
+
             <button
                 type="button"
                 class="product-add-button"
@@ -142,31 +242,140 @@
                 ADICIONAR À SACOLA
             </button>
 
-            <!-- Descrição -->
+
+            <!-- BOTÃO VISUALIZAR CARRINHO -->
+
+            <a
+                href="{{ url_for('cart') }}"
+                class="product-view-cart"
+                id="viewCartButton"
+                hidden
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                >
+
+                    <path d="M5 8h14l1 13H4L5 8Z"></path>
+
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+
+                </svg>
+
+                VISUALIZAR MINHA SACOLA
+
+                <span>↗</span>
+
+            </a>
+
+
+            <!-- =====================================
+                 DESCRIÇÃO DO PRODUTO
+            ====================================== -->
+
             <p class="product-detail-description">
-                Uma peça essencial para composições versáteis.
-                Design minimalista e personalidade em cada detalhe.
+
+                {{ product.description | default(
+                    'Uma peça essencial para composições versáteis. Personalidade, estilo e elegância em cada detalhe.',
+                    true
+                ) }}
+
             </p>
 
-            <!-- Informações adicionais -->
+
+            <!-- =====================================
+                 INFORMAÇÕES ADICIONAIS
+            ====================================== -->
+
             <div class="product-extra-information">
 
                 <details>
-                    <summary>Descrição do produto</summary>
+
+                    <summary>
+                        Descrição do produto
+                    </summary>
 
                     <p>
-                        Camiseta branca A|X, com visual minimalista
-                        e versátil para diferentes ocasiões.
+
+                        {{ product.description | default(
+                            'Uma peça selecionada pela Perfil Store para acompanhar você em diferentes ocasiões.',
+                            true
+                        ) }}
+
                     </p>
+
                 </details>
 
+
                 <details>
-                    <summary>Entrega e devoluções</summary>
+
+                    <summary>
+                        Informações do produto
+                    </summary>
+
+                    <p>
+                        <strong>Produto:</strong>
+                        {{ product.name }}
+                    </p>
+
+                    <p>
+                        <strong>Categoria:</strong>
+                        {{ product.category }}
+                    </p>
+
+                    {% if product.color %}
+
+                    <p>
+                        <strong>Cor:</strong>
+                        {{ product.color }}
+                    </p>
+
+                    {% endif %}
+
+                    {% if product.sizes %}
+
+                    <p>
+                        <strong>Tamanhos disponíveis:</strong>
+                        {{ product.sizes | join(', ') }}
+                    </p>
+
+                    {% endif %}
+
+                </details>
+
+
+                <details>
+
+                    <summary>
+                        Entrega e devoluções
+                    </summary>
 
                     <p>
                         Consulte as condições de entrega e devolução
                         disponíveis para sua região.
                     </p>
+
+                </details>
+
+
+                <details>
+
+                    <summary>
+                        Formas de pagamento
+                    </summary>
+
+                    <p>
+                        Consulte nossa equipe de atendimento para
+                        conhecer as condições e formas de pagamento
+                        disponíveis.
+                    </p>
+
                 </details>
 
             </div>
@@ -175,20 +384,31 @@
 
     </section>
 
-</main>
+</div>
 
 {% endblock %}
 
 
 {% block extra_js %}
 
-<!-- Dados do produto fornecidos pelo Flask -->
+<!-- =====================================
+     DADOS DO PRODUTO FORNECIDOS PELO FLASK
+====================================== -->
+
 <script id="product-data" type="application/json">
+
 {{ {
     "slug": product.slug,
     "name": product.name,
-    "price": product.price
+    "price": product.price,
+    "color": product.color | default('', true),
+    "category": product.category,
+    "sizes": product.sizes | default([], true),
+    "image": url_for('static', filename=product.images[0].src)
+        if product.images
+        else url_for('static', filename='images/products/logo-perfil-store.png')
 } | tojson }}
+
 </script>
 
 
@@ -210,7 +430,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     } catch (error) {
 
-        console.error("Erro ao carregar os dados do produto.");
+        console.error(
+            "Erro ao carregar os dados do produto:",
+            error
+        );
 
         return;
 
@@ -242,16 +465,25 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             mainImage.src = imageUrl;
+
             mainImage.alt = thumbnailImage.alt;
+
+
+            // Remove a seleção das outras imagens
 
             thumbnails.forEach(function (item) {
 
                 item.classList.remove("active");
+
                 item.setAttribute("aria-pressed", "false");
 
             });
 
+
+            // Seleciona a imagem atual
+
             thumbnail.classList.add("active");
+
             thumbnail.setAttribute("aria-pressed", "true");
 
         });
@@ -263,17 +495,26 @@ document.addEventListener("DOMContentLoaded", function () {
     // SELEÇÃO DE TAMANHO
     // =====================================
 
-    const sizeButtons = document.querySelectorAll(".product-size-button");
+    const sizeButtons = document.querySelectorAll(
+        ".product-size-button"
+    );
 
-    const sizeLabel = document.getElementById("selectedSizeLabel");
+    const sizeLabel = document.getElementById(
+        "selectedSizeLabel"
+    );
 
-    const sizeError = document.getElementById("sizeError");
+    const sizeError = document.getElementById(
+        "sizeError"
+    );
 
     let selectedSize = null;
+
 
     sizeButtons.forEach(function (button) {
 
         button.addEventListener("click", function () {
+
+            // Remove a seleção anterior
 
             sizeButtons.forEach(function (item) {
 
@@ -283,17 +524,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
             });
 
+
+            // Seleciona o novo tamanho
+
             button.classList.add("selected");
 
             button.setAttribute("aria-pressed", "true");
 
             selectedSize = button.dataset.size;
 
+
+            // Atualiza o texto do tamanho
+
             if (sizeLabel) {
 
-                sizeLabel.textContent = "Tamanho " + selectedSize;
+                sizeLabel.textContent =
+                    "Tamanho " + selectedSize;
 
             }
+
+
+            // Remove mensagem de erro
 
             if (sizeError) {
 
@@ -307,22 +558,123 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
+    // CONTROLE DE QUANTIDADE
+    // =====================================
+
+    const quantityInput = document.getElementById(
+        "productQuantity"
+    );
+
+    const decreaseButton = document.getElementById(
+        "decreaseQuantity"
+    );
+
+    const increaseButton = document.getElementById(
+        "increaseQuantity"
+    );
+
+    let quantity = 1;
+
+
+    function updateQuantity() {
+
+        if (quantityInput) {
+
+            quantityInput.value = quantity;
+
+        }
+
+        if (decreaseButton) {
+
+            decreaseButton.disabled = quantity <= 1;
+
+        }
+
+        if (increaseButton) {
+
+            increaseButton.disabled = quantity >= 99;
+
+        }
+
+    }
+
+
+    // Diminuir quantidade
+
+    if (decreaseButton) {
+
+        decreaseButton.addEventListener("click", function () {
+
+            if (quantity > 1) {
+
+                quantity--;
+
+                updateQuantity();
+
+            }
+
+        });
+
+    }
+
+
+    // Aumentar quantidade
+
+    if (increaseButton) {
+
+        increaseButton.addEventListener("click", function () {
+
+            if (quantity < 99) {
+
+                quantity++;
+
+                updateQuantity();
+
+            }
+
+        });
+
+    }
+
+    updateQuantity();
+
+
+    // =====================================
     // ADICIONAR À SACOLA
     // =====================================
 
-    const addButton = document.getElementById("addProductButton");
+    const addButton = document.getElementById(
+        "addProductButton"
+    );
+
+    const viewCartButton = document.getElementById(
+        "viewCartButton"
+    );
+
 
     if (!addButton) {
         return;
     }
 
+
     addButton.addEventListener("click", function () {
 
-        // Verifica o tamanho selecionado
+        // =================================
+        // VALIDAR TAMANHO
+        // =================================
+
         if (sizeButtons.length > 0 && !selectedSize) {
 
             if (sizeError) {
+
                 sizeError.hidden = false;
+
+            }
+
+            if (sizeButtons[0]) {
+
+                sizeButtons[0].focus();
+
             }
 
             return;
@@ -330,72 +682,124 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Monta os dados do produto
+        // =================================
+        // VERIFICAR SISTEMA DO CARRINHO
+        // =================================
+
+        if (
+            !window.PerfilCart ||
+            typeof window.PerfilCart.add !== "function"
+        ) {
+
+            console.error(
+                "O arquivo cart.js não foi carregado corretamente."
+            );
+
+            alert(
+                "Não foi possível acessar sua sacola. Atualize a página e tente novamente."
+            );
+
+            return;
+
+        }
+
+
+        // =================================
+        // MONTAR DADOS DO PRODUTO
+        // =================================
+
         const productData = {
+
             slug: productInfo.slug,
+
             name: productInfo.name,
-            price: productInfo.price,
-            size: selectedSize
+
+            price: Number(productInfo.price),
+
+            image: productInfo.image,
+
+            color: productInfo.color || "",
+
+            category: productInfo.category || "",
+
+            size: selectedSize || "Único",
+
+            quantity: quantity
+
         };
 
 
-        // Recupera os produtos da sacola
-        let cart = [];
+        // =================================
+        // ADICIONAR AO CARRINHO
+        // =================================
+
+        let added = false;
 
         try {
 
-            const savedCart = localStorage.getItem("atelier_cart");
-
-            if (savedCart) {
-
-                const parsedCart = JSON.parse(savedCart);
-
-                if (Array.isArray(parsedCart)) {
-                    cart = parsedCart;
-                }
-
-            }
+            added = window.PerfilCart.add(productData);
 
         } catch (error) {
 
-            alert("Não foi possível carregar sua sacola.");
-
-            return;
-
-        }
-
-
-        // Adiciona o produto
-        cart.push(productData);
-
-
-        // Salva no navegador
-        try {
-
-            localStorage.setItem(
-                "atelier_cart",
-                JSON.stringify(cart)
+            console.error(
+                "Erro ao adicionar produto à sacola:",
+                error
             );
 
-        } catch (error) {
-
-            alert("Não foi possível adicionar o produto à sacola.");
+            alert(
+                "Não foi possível adicionar o produto à sacola."
+            );
 
             return;
 
         }
 
 
-        // Atualiza o botão
+        if (!added) {
+
+            return;
+
+        }
+
+
+        // =================================
+        // ATUALIZAR BOTÃO
+        // =================================
+
         addButton.textContent = "ADICIONADO À SACOLA ✓";
+
+        addButton.classList.add("is-added");
 
         addButton.disabled = true;
 
 
-        // Restaura o botão
+        // Exibe botão de visualizar sacola
+
+        if (viewCartButton) {
+
+            viewCartButton.hidden = false;
+
+        }
+
+
+        // Atualiza contador do cabeçalho
+
+        if (typeof window.PerfilCart.updateCount === "function") {
+
+            window.PerfilCart.updateCount();
+
+        }
+
+
+        // =================================
+        // RESTAURAR BOTÃO
+        // =================================
+
         setTimeout(function () {
 
             addButton.textContent = "ADICIONAR À SACOLA";
+
+            addButton.classList.remove("is-added");
 
             addButton.disabled = false;
 
