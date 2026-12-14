@@ -1763,7 +1763,7 @@ def create_products(category_data, category_slug):
 
             continue
         
-        if category_slug == "polos" and index == 43:
+        if category_slug == "camisetas" and index == 43:
             
             price = 100.00
             
