@@ -1782,7 +1782,7 @@ def create_products(category_data, category_slug):
             
             products.append({
                 "slug": "polo-grafite",
-                "name": "Camisa Polo Grafite com Detalhes Cinza",
+                "name": "Camiseta Polo Grafite",
                 "category": category_data["name"],
                 "price": price,
                 "price_label": format_price(price),
