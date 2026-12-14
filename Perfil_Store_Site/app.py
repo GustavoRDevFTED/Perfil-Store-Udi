@@ -89,10 +89,8 @@ CATEGORIES = {
         "has_size_filter": True,
         "sizes": list(range(38, 54, 2)),
         "products": [
-            "Calça Tailored",
-            "Calça Straight",
-            "Calça Relaxed",
-            "Calça Essential"
+            "Calça Jeans Oputima Azul Claro",
+            
         ]
     },
     "bermudas": {
@@ -2067,6 +2065,43 @@ def create_products(category_data, category_slug):
             })
             
             continue
+        
+        # Calças #
+        
+        if category_slug == "calcas" and index == 0:
+            
+            price = 150.00
+            
+            images = [
+                {
+                    "src": "images/products/calca-jeans-oputima-azul-claro-frente.png",
+                    "alt": "Calça Jeans Oputima Azul Claro - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/calca-jeans-oputima-azul-claro-costas.png",
+                    "alt": "Calça Jeans Oputima Azul Claro - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "calca-jeans-oputima-azul-claro",
+                "name": "Calça Jeans Oputima Azul Claro",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Azul Claro",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
         # =====================================
         # DEMAIS PRODUTOS
         # =====================================
