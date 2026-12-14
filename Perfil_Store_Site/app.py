@@ -43,6 +43,30 @@ CATEGORIES = {
             "Camiseta Branca TXC Estampa Verde",
             "Camiseta Branca TXC Estampa Preta",
             "Camiseta Branca Estampada Tommy Hilfiger",
+            "Camiseta Adidas Off-White",
+            "Camiseta Oversized Branca",
+            "Camiseta Nike Just Do It Off-White",
+            "Camiseta Oversized Off-White Texturizada",
+            "Camiseta Polo Armani Exchange Preta",
+            "Camiseta Polo BOSS Preta",
+            "Camiseta Polo Bicolor Preta e Branca",
+            "Camiseta Polo Colcci Vermelha",
+            "Camiseta BOSS Off-White Tricolor",
+            "Camiseta Hugo Boss Off-White Graphic",
+            "Camiseta Levi's Preta Mini Logo",
+            "Camiseta Tommy Hilfiger Preta Vintage",
+            "Camiseta Tommy Hilfiger Preta EST. 1985",
+            "Camiseta Diesel Vinho",
+            "Camiseta Polo Boss Caramelo",
+            "Camiseta Polo Grafite",
+            "Camiseta Boss Preta Basic",
+            "Camiseta Nike Amarela Brasil",
+            "Camiseta Casablanca Branca",
+            "Camiseta Levi's Bege",
+            "Camiseta Diesel Bege",
+            "Camiseta Armani Exchange Bege",
+            "Camiseta Armani Exchange Branca",
+            "Camiseta Armani Exchange Verde Militar",
         ]
     },
     "camisas": {
@@ -1569,7 +1593,7 @@ def create_products(category_data, category_slug):
 
             continue
         
-        if category_slug == "camisetas" and index == 37:
+        if category_slug == "camisetas" and index == 38:
 
             price = 100.00
 
@@ -1603,7 +1627,7 @@ def create_products(category_data, category_slug):
 
             continue
         
-        if category_slug == "camisetas" and index == 38:
+        if category_slug == "camisetas" and index == 39:
 
             price = 100.00
 
@@ -1637,7 +1661,7 @@ def create_products(category_data, category_slug):
 
             continue
         
-        if category_slug == "camisetas" and index == 39:
+        if category_slug == "camisetas" and index == 40:
 
             price = 100.00
 
@@ -1671,7 +1695,7 @@ def create_products(category_data, category_slug):
 
             continue
         
-        if category_slug == "camisetas" and index == 40:
+        if category_slug == "camisetas" and index == 41:
 
             price = 100.00
 
