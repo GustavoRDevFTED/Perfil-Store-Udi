@@ -1195,6 +1195,854 @@ def create_products(category_data, category_slug):
 
             continue
         
+        if category_slug == "camisetas" and index == 28:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-branca-adidas-frente.png",
+                    "alt": "Camiseta Adidas Off-White - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-branca-adidas-costas.png",
+                    "alt": "Camiseta Adidas Off-White - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-adidas-off-white",
+                "name": "Camiseta Adidas Off-White",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "White",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 29:
+
+            price = 110.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-oversized-branca-frente.png",
+                    "alt": "Camiseta Oversized Branca - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-oversized-branca-costas.png",
+                    "alt": "Camiseta Oversized Branca - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-oversized-branca",
+                "name": "Camiseta Oversized Branca",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 30:
+
+            price = 110.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-nike-just-do-it-off-white-frente.png",
+                    "alt": "Camiseta Nike Just Do It Off-White - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-nike-just-do-it-off-white-costas.png",
+                    "alt": "Camiseta Nike Just Do It Off-White - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-nike-just-do-it-off-white",
+                "name": "Camiseta Nike Just Do It Off-White",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Off-White",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 31:
+
+            price = 110.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-oversized-off-white-texturizada-frente.png",
+                    "alt": "Camiseta Oversized Off-White Texturizada - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-oversized-off-white-texturizada-costas.png",
+                    "alt": "Camiseta Oversized Off-White Texturizada - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-oversized-off-white-texturizada",
+                "name": "Camiseta Oversized Off-White Texturizada",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Off-White",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 32:
+
+            price = 130.00
+
+            images = [
+                {
+                    "src": "images/products/camisa-polo-armani-exchange-preta-frente.png",
+                    "alt": "Camisa Polo Armani Exchange Preta - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camisa-polo-armani-exchange-preta-costas.png",
+                    "alt": "Camisa Polo Armani Exchange Preta - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camisa-polo-armani-exchange-preta",
+                "name": "Camisa Polo Armani Exchange Preta",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 33:
+
+            price = 130.00
+
+            images = [
+                {
+                    "src": "images/products/camisa-polo-boss-preta-frente.png",
+                    "alt": "Camisa Polo BOSS Preta - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camisa-polo-boss-preta-costas.png",
+                    "alt": "Camisa Polo BOSS Preta - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camisa-polo-boss-preta",
+                "name": "Camisa Polo BOSS Preta",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 34:
+
+            price = 130.00
+
+            images = [
+                {
+                    "src": "images/products/camisa-polo-bicolor-preta-branca-frente.png",
+                    "alt": "Camisa Polo Bicolor Preta e Branca - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camisa-polo-bicolor-preta-branca-costas.png",
+                    "alt": "Camisa Polo Bicolor Preta e Branca - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camisa-polo-bicolor-preta-branca",
+                "name": "Camisa Polo Bicolor Preta e Branca",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto e Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 34:
+
+            price = 130.00
+
+            images = [
+                {
+                    "src": "images/products/camisa-polo-colcci-vermelha-frente.png",
+                    "alt": "Camisa Polo Colcci Vermelha - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camisa-polo-colcci-vermelha-costas.png",
+                    "alt": "Camisa Polo Colcci Vermelha - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camisa-polo-colcci-vermelha",
+                "name": "Camisa Polo Colcci Vermelha",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Vermelho",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 35:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-boss-off-white-tricolor-frente.png",
+                    "alt": "Camiseta BOSS Off-White Tricolor - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-boss-off-white-tricolor-costas.png",
+                    "alt": "Camiseta BOSS Off-White Tricolor - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-boss-off-white-tricolor",
+                "name": "Camiseta BOSS Off-White Tricolor",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Off-White",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 36:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-hugo-boss-off-white-graphic-frente.png",
+                    "alt": "Camiseta Hugo Boss Off-White Graphic - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-hugo-boss-off-white-graphic-costas.png",
+                    "alt": "Camiseta Hugo Boss Off-White Graphic - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-hugo-boss-off-white-graphic",
+                "name": "Camiseta Hugo Boss Off-White Graphic",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Off-White",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 37:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-levis-preta-mini-logo-frente.png",
+                    "alt": "Camiseta Levi's Preta Mini Logo - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-levis-preta-mini-logo-costas.png",
+                    "alt": "Camiseta Levi's Preta Mini Logo - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-levis-preta-mini-logo",
+                "name": "Camiseta Levi's Preta Mini Logo",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 37:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-tommy-hilfiger-preta-vintage-frente.png",
+                    "alt": "Camiseta Tommy Hilfiger Preta Vintage - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-tommy-hilfiger-preta-vintage-costas.png",
+                    "alt": "Camiseta Tommy Hilfiger Preta Vintage - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-tommy-hilfiger-preta-vintage",
+                "name": "Camiseta Tommy Hilfiger Preta Vintage",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 38:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-tommy-hilfiger-preta-1985-frente.png",
+                    "alt": "Camiseta Tommy Hilfiger Preta EST. 1985 - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-tommy-hilfiger-preta-1985-costas.png",
+                    "alt": "Camiseta Tommy Hilfiger Preta EST. 1985 - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-tommy-hilfiger-preta-1985",
+                "name": "Camiseta Tommy Hilfiger Preta EST. 1985",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 39:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-zara-preta-frente.png",
+                    "alt": "Camiseta Zara Preta - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-zara-preta-costas.png",
+                    "alt": "Camiseta Zara Preta - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-zara-preta",
+                "name": "Camiseta Zara Preta Básica",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 40:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/camiseta-diesel-vinho-frente.png",
+                    "alt": "Camiseta Diesel Vinho - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-diesel-vinho-costas.png",
+                    "alt": "Camiseta Diesel Vinho - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "camiseta-diesel-vinho",
+                "name": "Camiseta Diesel Vinho",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Vinho",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "camisetas" and index == 42:
+
+            price = 100.00
+
+            images = [
+                {
+                    "src": "images/products/polo-boss-caramelo-frente.png",
+                    "alt": "Camisa Polo Boss Caramelo - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/polo-boss-caramelo-costas.png",
+                    "alt": "Camisa Polo Boss Caramelo - Costas",
+                    "label": "Costas"
+                }
+            ]
+
+            products.append({
+                "slug": "polo-boss-caramelo",
+                "name": "Camisa Polo Boss Caramelo",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Caramelo",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+
+            continue
+        
+        if category_slug == "polos" and index == 43:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/polo-grafite-frente.png",
+                    "alt": "Camisa Polo Grafite - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/polo-grafite-costas.png",
+                    "alt": "Camisa Polo Grafite - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "polo-grafite",
+                "name": "Camisa Polo Grafite com Detalhes Cinza",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Grafite",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
+        if category_slug == "camisetas" and index == 44:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/camiseta-boss-preta-basic-frente.png",
+                    "alt": "Camiseta Boss Preta Basic - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-boss-preta-basic-costas.png",
+                    "alt": "Camiseta Boss Preta Basic - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "camiseta-boss-preta-basic",
+                "name": "Camiseta Boss Preta Basic",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Preto",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
+        if category_slug == "camisetas" and index == 45:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/camiseta-nike-amarela-brasil-frente.png",
+                    "alt": "Camiseta Nike Amarela Brasil - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-nike-amarela-brasil-costas.png",
+                    "alt": "Camiseta Nike Amarela Brasil - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "camiseta-nike-amarela-brasil",
+                "name": "Camiseta Nike Amarela Brasil",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Amarelo",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
+        if category_slug == "camisetas" and index == 46:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/camiseta-casablanca-branca-frente.png",
+                    "alt": "Camiseta Casablanca Branca - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-casablanca-branca-costas.png",
+                    "alt": "Camiseta Casablanca Branca - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "camiseta-casablanca-branca",
+                "name": "Camiseta Casablanca Branca",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branco",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
+        if category_slug == "camisetas" and index == 47:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/camiseta-levis-bege-frente.png",
+                    "alt": "Camiseta Levi's Bege - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-levis-bege-costas.png",
+                    "alt": "Camiseta Levi's Bege - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "camiseta-levis-bege",
+                "name": "Camiseta Levi's Bege",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Bege",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
+        if category_slug == "camisetas" and index == 48:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/camiseta-diesel-bege-frente.png",
+                    "alt": "Camiseta Diesel Bege - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-diesel-bege-costas.png",
+                    "alt": "Camiseta Diesel Bege - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "camiseta-diesel-bege",
+                "name": "Camiseta Diesel Bege",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Bege",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
+        if category_slug == "camisetas" and index == 49:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/camiseta-armani-bege-frente.png",
+                    "alt": "Camiseta Armani Exchange Bege - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-armani-bege-costas.png",
+                    "alt": "Camiseta Armani Exchange Bege - Costas",
+                    "label": "Costas"
+                }
+            ]
+            products.append({
+                "slug": "camiseta-armani-bege",
+                "name": "Camiseta Armani Exchange Bege",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Bege",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
+        if category_slug == "camisetas" and index == 50:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/camiseta-armani-branca-frente.png",
+                    "alt": "Camiseta Armani Exchange Branca - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-armani-branca-costas.png",
+                    "alt": "Camiseta Armani Exchange Branca - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "camiseta-armani-branca",
+                "name": "Camiseta Armani Exchange Branca",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Branca",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
+        
+        if category_slug == "camisetas" and index == 51:
+            
+            price = 100.00
+            
+            images = [
+                {
+                    "src": "images/products/camiseta-armani-verde-militar-frente.png",
+                    "alt": "Camiseta Armani Exchange Verde Militar - Frente",
+                    "label": "Frente"
+                },
+                {
+                    "src": "images/products/camiseta-armani-verde-militar-costas.png",
+                    "alt": "Camiseta Armani Exchange Verde Militar - Costas",
+                    "label": "Costas"
+                }
+            ]
+            
+            products.append({
+                "slug": "camiseta-armani-verde-militar",
+                "name": "Camiseta Armani Exchange Verde Militar",
+                "category": category_data["name"],
+                "price": price,
+                "price_label": format_price(price),
+                "color": "Verde Militar",
+                "sizes": category_data["sizes"],
+                "discount": 0,
+                "is_new": True,
+                "tag": "NOVO",
+                "image": images[0]["src"],
+                "images": images
+            })
+            
+            continue
         # =====================================
         # DEMAIS PRODUTOS
         # =====================================
